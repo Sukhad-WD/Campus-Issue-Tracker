@@ -41,17 +41,14 @@ export const registerUser = async (req: Request, res: Response) => {
 // @access  Public
 export const authUser = async (req: Request, res: Response) => {
   const { email, password } = req.body;
-  console.log(`Login attempt for email: ${email}`);
 
   const user = await User.findOne({ email });
 
   if (!user) {
-    console.log('User not found in database');
     return res.status(401).json({ message: 'Invalid email or password' });
   }
 
   const isMatch = await user.comparePassword(password);
-  console.log(`Password match result: ${isMatch}`);
 
   if (isMatch) {
     res.json({
