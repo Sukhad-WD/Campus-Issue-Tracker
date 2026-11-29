@@ -2,6 +2,10 @@ import { Response } from 'express';
 import Issue from '../models/Issue';
 import { AuthRequest } from '../middleware/authMiddleware';
 
+// Puts a backslash before characters that have a special meaning in a regex
+// (. * + ? ^ $ { } ( ) | [ ] \) so the user's search text is treated as plain text.
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // @desc    Create new issue
 // @route   POST /api/issues
 // @access  Private
@@ -41,9 +45,11 @@ export const getIssues = async (req: AuthRequest, res: Response) => {
   if (status) query.status = status;
   if (category) query.category = category;
   if (keyword) {
+    // String(...) also protects against ?keyword=a&keyword=b (which arrives as an array)
+    const safeKeyword = escapeRegex(String(keyword));
     query.$or = [
-      { title: { $regex: keyword, $options: 'i' } },
-      { description: { $regex: keyword, $options: 'i' } }
+      { title: { $regex: safeKeyword, $options: 'i' } },
+      { description: { $regex: safeKeyword, $options: 'i' } }
     ];
   }
 
