@@ -17,7 +17,19 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+// CORS: only allow browsers on the websites listed in CLIENT_URL to call this API.
+// Use a comma-separated list for several sites, e.g.
+//   CLIENT_URL=https://my-app.vercel.app,http://localhost:3000
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+if (allowedOrigins.length === 0) {
+  console.warn('WARNING: CLIENT_URL is not set, so any website can call this API. Set CLIENT_URL to your frontend address.');
+}
+
+app.use(cors({ origin: allowedOrigins.length > 0 ? allowedOrigins : true }));
 app.use(express.json());
 
 app.use('/api/users', userRoutes);
