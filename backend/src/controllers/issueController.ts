@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import mongoose from 'mongoose';
 import Issue from '../models/Issue';
 import { AuthRequest } from '../middleware/authMiddleware';
 
@@ -6,26 +7,33 @@ import { AuthRequest } from '../middleware/authMiddleware';
 // (. * + ? ^ $ { } ( ) | [ ] \) so the user's search text is treated as plain text.
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// The only statuses an issue is allowed to have (must match the Issue model).
+const ALLOWED_STATUSES = ['Open', 'In Progress', 'Resolved'];
+
 // @desc    Create new issue
 // @route   POST /api/issues
 // @access  Private
 export const createIssue = async (req: AuthRequest, res: Response) => {
   const { title, category, description, location, priority, imageUrl } = req.body;
 
-  const issue = await Issue.create({
-    title,
-    category,
-    description,
-    location,
-    priority,
-    imageUrl,
-    reportedBy: req.user?._id,
-  });
+  try {
+    const issue = await Issue.create({
+      title,
+      category,
+      description,
+      location,
+      priority,
+      imageUrl,
+      reportedBy: req.user?._id,
+    });
 
-  if (issue) {
     res.status(201).json(issue);
-  } else {
-    res.status(400).json({ message: 'Invalid issue data' });
+  } catch (error: any) {
+    // Bad input (missing title, unknown category, ...) is the user's mistake: answer 400, not a 500 crash.
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: error.message });
+    }
+    throw error; // anything else is a real server problem; Express reports it as a 500
   }
 };
 
@@ -61,13 +69,24 @@ export const getIssues = async (req: AuthRequest, res: Response) => {
 // @route   PUT /api/issues/:id/status
 // @access  Private/Admin
 export const updateIssueStatus = async (req: AuthRequest, res: Response) => {
+  const { status } = req.body;
+
+  if (!ALLOWED_STATUSES.includes(status)) {
+    return res.status(400).json({ message: `Status must be one of: ${ALLOWED_STATUSES.join(', ')}` });
+  }
+
+  // An id that is not even shaped like a MongoDB id cannot exist, so answer 404 instead of crashing.
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).json({ message: 'Issue not found' });
+  }
+
   const issue = await Issue.findById(req.params.id);
 
-  if (issue) {
-    issue.status = req.body.status || issue.status;
-    const updatedIssue = await issue.save();
-    res.json(updatedIssue);
-  } else {
-    res.status(404).json({ message: 'Issue not found' });
+  if (!issue) {
+    return res.status(404).json({ message: 'Issue not found' });
   }
+
+  issue.status = status;
+  const updatedIssue = await issue.save();
+  res.json(updatedIssue);
 };
