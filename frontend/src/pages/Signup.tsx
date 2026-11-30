@@ -8,7 +8,6 @@ const Signup: React.FC = () => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'student' | 'admin'>('student');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);   // ✅ FIX ADDED
 
@@ -24,7 +23,6 @@ const Signup: React.FC = () => {
         username,
         email,
         password,
-        role,
       });
 
       login(data);
@@ -72,17 +70,6 @@ const Signup: React.FC = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-          </div>
-
-          <div className="form-group">
-            <label>I am a:</label>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value as 'student' | 'admin')}
-            >
-              <option value="student">Student</option>
-              <option value="admin">Administrator</option>
-            </select>
           </div>
 
           <button
