@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import api from '../services/api';
+import { useAuth } from '../hooks/useAuth';
 import type { Issue } from '../types';
 import { Search, Clock, MapPin, AlertCircle } from 'lucide-react';
 import '../styles/Dashboard.css';
 
 const Dashboard: React.FC = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [issues, setIssues] = useState<Issue[]>([]);
   const [loading, setLoading] = useState(true);
   const [keyword, setKeyword] = useState('');
@@ -55,7 +58,7 @@ const Dashboard: React.FC = () => {
   return (
     <div className="container">
       <header className="dashboard-header">
-        <h1>Your Reported Issues</h1>
+        <h1>{isAdmin ? 'All Reported Issues' : 'Your Reported Issues'}</h1>
         <div className="filters">
           <form className="search-box" onSubmit={handleSearch}>
             <Search size={18} />
