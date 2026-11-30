@@ -32,6 +32,16 @@ const Dashboard: React.FC = () => {
     fetchIssues();
   }, [category, status]);
 
+  // Admins can change an issue's status straight from its card.
+  const updateStatus = async (id: string, newStatus: Issue['status']) => {
+    try {
+      await api.put(`/issues/${id}/status`, { status: newStatus });
+      setIssues(issues.map(iss => (iss._id === id ? { ...iss, status: newStatus } : iss)));
+    } catch {
+      alert('Failed to update status');
+    }
+  };
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     fetchIssues();
@@ -120,8 +130,22 @@ const Dashboard: React.FC = () => {
                   <span>{new Date(issue.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
-              <div className="issue-footer">
+              <div
+                className="issue-footer"
+                style={isAdmin ? { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' } : undefined}
+              >
                 <span className="category-tag">{issue.category}</span>
+                {isAdmin && (
+                  <select
+                    value={issue.status}
+                    onChange={(e) => updateStatus(issue._id, e.target.value as Issue['status'])}
+                    className="status-select"
+                  >
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                  </select>
+                )}
               </div>
             </div>
           ))}
