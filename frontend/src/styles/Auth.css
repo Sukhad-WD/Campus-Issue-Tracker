@@ -48,7 +48,7 @@
 }
 
 .auth-footer a {
-  color: var(--primary-color);
+  color: var(--primary-deep);
   font-weight: 600;
 }
 input {

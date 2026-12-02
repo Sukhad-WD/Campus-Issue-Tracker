@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { LogOut, LayoutDashboard, PlusCircle, ShieldCheck, User as UserIcon } from 'lucide-react';
 import '../styles/Navbar.css';
@@ -17,39 +17,42 @@ const Navbar: React.FC = () => {
 
   return (
     <header className="site-header">
-      <div className="main-title">
-        <Link to="/" className="heading-link">
-          Campus Issue Tracker
+      <div className="site-header-inner">
+        <Link to="/" className="brand">
+          <img src="/kiit-logo.png" alt="KIIT logo" className="brand-logo" />
+          <span className="brand-name">Campus Issue Tracker</span>
         </Link>
-      </div>
-      
-      <nav className="top-navbar">
-        <div className="nav-box">
-          <Link to="/" className="nav-link" title="Dashboard">
-            <LayoutDashboard size={20} />
-            <span className="nav-text">Dashboard</span>
-          </Link>
-          <Link to="/report" className="nav-link" title="Report Issue">
-            <PlusCircle size={20} />
-            <span className="nav-text">Report</span>
-          </Link>
-          {user.role === 'admin' && (
-            <Link to="/admin" className="nav-link admin-link" title="Admin Panel">
-              <ShieldCheck size={20} />
-              <span className="nav-text">Admin</span>
-            </Link>
-          )}
-          <div className="nav-user-section">
-            <div className="user-icon-circle">
-              <UserIcon size={18} />
+
+        <nav className="top-navbar">
+          <div className="nav-box">
+            <NavLink to="/" end className="nav-link" title="Dashboard">
+              <LayoutDashboard size={20} />
+              <span className="nav-text">Dashboard</span>
+            </NavLink>
+            {user.role !== 'admin' && (
+              <NavLink to="/report" className="nav-link" title="Report Issue">
+                <PlusCircle size={20} />
+                <span className="nav-text">Report</span>
+              </NavLink>
+            )}
+            {user.role === 'admin' && (
+              <NavLink to="/admin" className="nav-link admin-link" title="Admin Panel">
+                <ShieldCheck size={20} />
+                <span className="nav-text">Admin</span>
+              </NavLink>
+            )}
+            <div className="nav-user-section">
+              <div className="user-icon-circle">
+                <UserIcon size={18} />
+              </div>
+              <span className="nav-username">{user.username}</span>
+              <button onClick={handleLogout} className="logout-button" title="Logout">
+                <LogOut size={20} />
+              </button>
             </div>
-            <span className="nav-username">{user.username}</span>
-            <button onClick={handleLogout} className="logout-button" title="Logout">
-              <LogOut size={20} />
-            </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </header>
   );
 };
