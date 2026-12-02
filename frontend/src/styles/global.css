@@ -1,16 +1,24 @@
+/*
+  Theme taken from the KIIT logo:
+  KIIT green  #10D058  (logo mark)
+  Ink         #181818  (logo outline / text)
+  Green is the accent, ink is the structure, the page itself stays quiet.
+*/
 :root {
-
-  --primary-color: #22c55e;        /* green */
-  --primary-hover: #16a34a;        /* darker green */
-  --bg-color: #31f06b;             /* very light green (background) */
-  --card-bg: #ffffff;              /* white cards */
-  --text-main: #000000;            /* black text */
-  --text-muted: #374151;
-  --border-color: #d1fae5;
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --primary-color: #10d058;   /* KIIT green: buttons, highlights */
+  --primary-hover: #0ab048;
+  --primary-deep: #0b7a36;    /* darker green that stays readable as text on white */
+  --ink: #181818;
+  --page-bg: #f3f6f3;
+  --bg-color: #e8f3ec;        /* soft green tint: tags, table headers */
+  --card-bg: #ffffff;
+  --text-main: #181818;
+  --text-muted: #55655a;
+  --border-color: #dce6de;
+  --success: #0b7a36;
+  --warning: #a8620a;
+  --danger: #c93030;
+  --shadow: 0 1px 2px rgb(24 24 24 / 0.06), 0 8px 20px -12px rgb(24 24 24 / 0.18);
 }
 
 * {
@@ -20,17 +28,33 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: linear-gradient(135deg, #10d36e, #1bd377);
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--page-bg);
   color: var(--text-main);
   line-height: 1.5;
 }
 
-.auth-container h1 {
-  color: #0c0a0a;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 1rem;
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 a {
@@ -40,69 +64,88 @@ a {
 
 button {
   cursor: pointer;
-  border: none;
-  border-radius: 6px;
-  font-weight: 500;
-  transition: all 0.2s;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   background-color: white;
-  color: var(--primary-color);
-  border: 1px solid var(--primary-color);
+  color: var(--ink);
+  border: 1px solid var(--border-color);
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.7rem 0.8rem;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
+  font-family: inherit;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--primary-color);
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 3px rgb(16 208 88 / 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-deep);
+  outline-offset: 2px;
 }
 
 .container {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 .card {
   background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   box-shadow: var(--shadow);
   padding: 1.5rem;
 }
+
 .auth-card h2 {
-  color: #000000;
-}
-.btn-primary {
-  background-color: var(--primary-color);
-  color: white;
-  padding: 0.75rem 1.5rem;
+  color: var(--ink);
 }
 
-.btn-primary:hover {
-    background-color: #dcfce7;
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--ink);
+  border: 1px solid var(--primary-color);
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status-badge {
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
-.status-open { background: #dcfce7; color: #166534; }
-.status-progress { background: #fef9c3; color: #854d0e; }
-.status-resolved { background: #e0e7ff; color: #3730a3; }
-
-.card {
-  background: var(--card-bg);
-  border: 1px solid #d1fae5;
-}
+.status-open { background: #e3f8ea; color: #0b6b31; }
+.status-progress,
+.status-in-progress { background: #fff1cc; color: #7a4a00; }
+.status-resolved { background: #e6e8eb; color: #2f3640; }
 
 .logo-container {
   text-align: center;
@@ -110,7 +153,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .logo-container img {
-  width: 100px;     /* adjust this */
-  height: auto;     /* keeps aspect ratio */
+  width: 100px;
+  height: auto;
   object-fit: contain;
 }
