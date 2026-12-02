@@ -30,10 +30,15 @@
   align-items: center;
   background: white;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 0 0.75rem;
   width: 100%;
   max-width: 300px;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 3px rgb(16 208 88 / 0.25);
 }
 
 .search-box input {
@@ -41,9 +46,18 @@
   padding: 0.6rem;
 }
 
+.search-box input:focus {
+  box-shadow: none;
+}
+
 .select-filters {
   display: flex;
   gap: 0.5rem;
+}
+
+.select-filters select {
+  width: auto;
+  min-width: 9.5rem;
 }
 
 .issues-grid {
@@ -71,9 +85,8 @@
 }
 
 .priority-tag {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .priority-high { color: var(--danger); }
@@ -104,10 +117,11 @@
 
 .category-tag {
   background: var(--bg-color);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  color: var(--primary-deep);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .empty-state {
