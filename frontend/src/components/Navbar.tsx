@@ -29,10 +29,12 @@ const Navbar: React.FC = () => {
             <LayoutDashboard size={20} />
             <span className="nav-text">Dashboard</span>
           </Link>
-          <Link to="/report" className="nav-link" title="Report Issue">
-            <PlusCircle size={20} />
-            <span className="nav-text">Report</span>
-          </Link>
+          {user.role !== 'admin' && (
+            <Link to="/report" className="nav-link" title="Report Issue">
+              <PlusCircle size={20} />
+              <span className="nav-text">Report</span>
+            </Link>
+          )}
           {user.role === 'admin' && (
             <Link to="/admin" className="nav-link admin-link" title="Admin Panel">
               <ShieldCheck size={20} />
